@@ -1,19 +1,19 @@
-# Autonomous Robotic Mobile Manipulator (5-DOF)
+# Autonomous Robotic Mobile Manipulator (4-DOF Arm + Gripper)
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress%20(Phase%203%3A%20Autonomy)-blue)
-![CAD](https://img.shields.io/badge/CAD%20%26%20Analysis-Completed-brightgreen)
+![CAD](https://img.shields.io/badge/CAD%20Design-Completed-brightgreen)
 ![Gesture Control](https://img.shields.io/badge/Gesture%20Control-Completed-brightgreen)
 ![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)
 
 <p align="center">
   <a href="Hardware/CAD%20Design/full_assembly.stl">
-    <img src="docs/build_photos/robot_overview.png" alt="Autonomous Mobile Manipulator" width="800"/>
+    <img src="docs/Photos/mobile_manipulator.png" alt="Autonomous Mobile Manipulator" width="800"/>
   </a>
   <br>
   <em>Click the image above to open the interactive 3D STL model in GitHub's viewer.</em>
 </p>
 
-An iterative, multi-phase **Autonomous Robotic Mobile Manipulator** combining a **differential-drive mobile base** with a **5-DOF robotic arm**, designed from scratch in **Fusion 360**. The platform uses a dual-controller architecture (**ESP32** + **Raspberry Pi**) to bridge real-time actuation with high-level autonomous navigation and manipulation.
+An iterative, multi-phase **Autonomous Robotic Mobile Manipulator (H.Hawk)** combining a **4-wheel differential-drive mobile base** with a **4-DOF robotic arm and 1-DOF geared gripper (5-servo actuation)**, designed from scratch in **Fusion 360**. The platform uses a dual-controller architecture (**ESP32** + **Raspberry Pi**) to bridge real-time actuation with high-level autonomous navigation and manipulation.
 
 ---
 
@@ -23,13 +23,13 @@ This project is actively under development in structured engineering phases:
 
 | Phase | Milestone | Status | Key Deliverables |
 | :---: | :--- | :---: | :--- |
-| **Phase 1** | **3D CAD Design & CAD Analysis** | **Completed** | Full 5-DOF arm & chassis assembly in Fusion 360, static stress/load analysis, joint clearance & center-of-gravity verification, print-ready `.stl` exports. |
-| **Phase 2** | **Gesture Control System** | **Completed** | Real-time wireless/wired gesture-based teleoperation for base locomotion and 5-DOF arm joint actuation via ESP32. |
+| **Phase 1** | **3D CAD Design** | **Completed** | Full 4-DOF arm, geared gripper & chassis assembly in Fusion 360, joint clearance verification, and print-ready `.stl` exports. |
+| **Phase 2** | **Gesture Control System** | **Completed** | Real-time gesture-based teleoperation for base locomotion and 5-servo arm/gripper actuation via ESP32. |
 | **Phase 3** | **Autonomous Navigation & Manipulation** | **In Progress (Next)** | Closed-loop heading control (gyroscope), obstacle avoidance (ultrasonic array), and autonomous waypoint + pick-and-place execution on Raspberry Pi & ESP32. |
 
 ---
 
-## Phase 1: Interactive 3D CAD & Structural Analysis (Completed)
+## Phase 1: Interactive 3D CAD Design (Completed)
 
 Click any `.stl` link below to inspect, rotate, and zoom the 3D parts directly in your browser using GitHub's built-in 3D viewer:
 
@@ -37,23 +37,20 @@ Click any `.stl` link below to inspect, rotate, and zoom the 3D parts directly i
 | :--- | :--- |
 | **Full Mobile Manipulator** | [View 3D Model (`full_assembly.stl`)](Hardware/CAD%20Design/full_assembly.stl) |
 | **Differential-Drive Chassis** | [View 3D Model (`mobile_chassis.stl`)](Hardware/CAD%20Design/mobile_chassis.stl) |
-| **5-DOF Robotic Arm** | [View 3D Model (`robotic_arm.stl`)](Hardware/CAD%20Design/robotic_arm.stl) |
-
-### CAD Analysis Highlights
-* **Static Stress & Load Analysis:** Evaluated shoulder and elbow link deformation under full arm extension and payload torque to validate 3D-printed part thickness and servo mounting points.
-* **Center of Gravity (CoG) & Stability:** Positioned the battery, Raspberry Pi, and motor driver within the chassis wheelbase to prevent tipping during forward arm reach.
-* **Kinematic Workspace & Clearance:** Verified full range of motion across all 5 degrees of freedom with zero self-collision against the chassis deck.
-
-| Stress / FEA Analysis | Workspace / Exploded View |
-| :---: | :---: |
-| ![CAD Stress Analysis](docs/cad_analysis/stress_analysis.png) | ![Exploded View](docs/cad_analysis/exploded_view.png) |
+| **4-DOF Robotic Arm + Gripper** | [View 3D Model (`robotic_arm.stl`)](Hardware/CAD%20Design/robotic_arm.stl) |
 
 ---
 
-## Phase 2: Gesture Control (Completed)
+## Phase 2: Gesture Control & Fabrication (Completed)
 
 * **Human-in-the-Loop Validation:** Implemented gesture control to validate mechanical joints, servo torque limits, and differential-drive responsiveness before moving to full autonomy.
-* **Control Flow:** Gesture inputs are mapped to smooth PWM angle commands for the 5-DOF arm (3× MG996R, 2× SG90) and directional speed commands for the L298N motor driver via the ESP32.
+* **Control Flow:** Gesture inputs are mapped to smooth PWM angle commands for the 5-servo manipulator (3× MG996R, 2× SG90) and directional speed commands for the L298N motor driver via the ESP32.
+
+### Build & Fabrication Progress
+
+| Electronics & Testing Bench | 3D Printing in Progress | Printed Arm Link |
+| :---: | :---: | :---: |
+| <img src="docs/Photos/work_image.jpg" alt="Bench Testing" height="260"/> | <img src="docs/Photos/3d_printing_image.jpg" alt="3D Printing" height="260"/> | <img src="docs/Photos/3d_printed_image.jpg" alt="3D Printed Part" height="260"/> |
 
 ---
 
@@ -72,10 +69,10 @@ The next development milestone transitions the platform from gesture teleoperati
 | :--- | :--- | :--- |
 | **High-Level Compute** | Raspberry Pi | Autonomous state machine, path logic & serial bridge |
 | **Low-Level Controller** | ESP32 | Real-time PWM servo control, gesture decoding & sensor polling |
-| **5-DOF Manipulator Arm** | 3× MG996R + 2× SG90 Servos | High-torque base/shoulder/elbow joints + lightweight wrist/gripper |
-| **Mobility & Drive** | DC Gear Motors + L298N Driver | Differential-drive locomotion |
+| **Manipulator Arm (4-DOF + Gripper)** | 3× MG996R + 2× SG90 Servos | Base yaw, shoulder pitch, elbow pitch, wrist pitch & geared claw |
+| **Mobility & Drive** | 4× DC Gear Motors + L298N Driver | Differential-drive planar locomotion |
 | **Navigation Sensors** | Gyroscope + Ultrasonic Sensors | Heading stabilization & obstacle detection |
-| **Mechanical Structure** | Custom Fusion 360 Chassis & Arm | Modular 3D-printed frame validated via CAD analysis |
+| **Mechanical Structure** | Custom Fusion 360 Chassis & Arm | Modular 3D-printed frame |
 
 ---
 
@@ -84,13 +81,12 @@ The next development milestone transitions the platform from gesture teleoperati
 ```text
 autonomous-mobile-manipulator/
 ├── docs/
-│   ├── cad_analysis/               # Stress/FEA plots, CoG & clearance screenshots
-│   └── build_photos/               # Physical fabrication & gesture test photos
+│   └── build_photos/               # CAD overview, 3D printing & bench test photos
 ├── Hardware/
 │   ├── CAD Design/
 │   │   ├── full_assembly.stl       # Combined 3D preview model
 │   │   ├── mobile_chassis.stl      # Differential-drive base (.stl)
-│   │   └── robotic_arm.stl         # 5-DOF arm links & gripper (.stl)
+│   │   └── robotic_arm.stl         # 4-DOF arm + gripper (.stl)
 │   └── bom/
 │       └── bill_of_materials.csv   # Full mechanical & electronic BOM
 ├── firmware/
@@ -108,7 +104,7 @@ autonomous-mobile-manipulator/
 
 Copyright © 2026 Hazijul Haque. **All Rights Reserved.**
 
-This repository is published strictly for portfolio, educational review, and demonstration purposes. No permission is granted to copy, modify, distribute, 3D print, fabricate, or use any part of this project—including CAD models, STL files, analysis data, schematics, firmware, or documentation—for personal, academic, or commercial purposes without prior written permission from the author.
+This repository is published strictly for portfolio, educational review, and demonstration purposes. No permission is granted to copy, modify, distribute, 3D print, fabricate, or use any part of this project—including CAD models, STL files, schematics, firmware, or documentation—for personal, academic, or commercial purposes without prior written permission from the author.
 
 ---
 
